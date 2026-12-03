@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Course, Lesson, Learner, Question, Choice, Enrollment, Submission
+from .models import Course, Lesson, Instructor, Learner, Question, Choice, Enrollment, Submission
 
 
 class ChoiceInline(admin.StackedInline):
@@ -23,6 +23,7 @@ class LessonAdmin(admin.ModelAdmin):
 
 admin.site.register(Course)
 admin.site.register(Lesson, LessonAdmin)
+admin.site.register(Instructor)
 admin.site.register(Learner)
 admin.site.register(Question, QuestionAdmin)
 admin.site.register(Choice)
