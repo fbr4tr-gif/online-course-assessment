@@ -21,6 +21,15 @@ class Lesson(models.Model):
         return self.title
 
 
+class Instructor(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    full_time = models.BooleanField(default=True)
+    total_learners = models.IntegerField(default=0)
+
+    def __str__(self):
+        return self.user.username
+
+
 class Learner(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     occupation = models.CharField(max_length=20)
@@ -64,3 +73,6 @@ class Enrollment(models.Model):
 class Submission(models.Model):
     enrollment = models.ForeignKey(Enrollment, on_delete=models.CASCADE)
     choices = models.ManyToManyField(Choice)
+
+    def __str__(self):
+        return f"Submission {self.id}"
