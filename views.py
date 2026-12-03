@@ -1,4 +1,4 @@
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, get_object_or_404, redirect
 from .models import Course, Lesson, Question, Choice, Enrollment, Submission
 
 
@@ -14,10 +14,11 @@ def submit(request, course_id):
             selected_ids.append(choice_id)
     submission.choices.set(selected_ids)
     submission.save()
-    return render(request, 'onlinecourse/exam_result_bootstrap.html', {
-        'course': course,
-        'submission': submission,
-    })
+    return redirect(
+        'onlinecourse:show_exam_result',
+        course_id=course.id,
+        submission_id=submission.id,
+    )
 
 
 def show_exam_result(request, course_id, submission_id):
